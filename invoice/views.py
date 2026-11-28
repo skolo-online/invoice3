@@ -151,6 +151,7 @@ def createInvoice(request):
 
 
 
+@login_required
 def createBuildInvoice(request, slug):
     #fetch that invoice
     try:
@@ -212,6 +213,7 @@ def createBuildInvoice(request, slug):
 
 
 
+@login_required
 def viewPDFInvoice(request, slug):
     #fetch that invoice
     try:
@@ -249,6 +251,7 @@ def viewPDFInvoice(request, slug):
 
 
 
+@login_required
 def viewDocumentInvoice(request, slug):
     #fetch that invoice
     try:
@@ -319,6 +322,7 @@ def viewDocumentInvoice(request, slug):
     return response
 
 
+@login_required
 def emailDocumentInvoice(request, slug):
     #fetch that invoice
     try:
@@ -401,6 +405,7 @@ def emailDocumentInvoice(request, slug):
 
 
 
+@login_required
 def deleteInvoice(request, slug):
     try:
         Invoice.objects.get(slug=slug).delete()
@@ -413,6 +418,7 @@ def deleteInvoice(request, slug):
 
 
 
+@login_required
 def companySettings(request):
     company = Settings.objects.get(clientName='Skolo Online Learning')
     context = {'company': company}
